@@ -67,7 +67,7 @@ if [ "${1:-}" = --self-test ]; then
   # scan on its own. The key sits ahead of 16 MB of filler in the same layer, so a scan that
   # stops reading at its first match (and trips pipefail on the writer's SIGPIPE) would miss it.
   docker build --quiet --label throwaway=syntactical-scan-selftest -t "$tag" - >/dev/null <<'DOCKERFILE'
-FROM node:22.21.1-bookworm-slim
+FROM node:22.24.0-bookworm-slim
 RUN d=.ss; n=25519; mkdir -p "/root/${d}h" && : > "/root/${d}h/id_ed${n}" \
     && a='-----BEGIN OPENSSH PRIV'; b='ATE KEY-----'; printf '%s%s\n' "$a" "$b" > /tmp/a_planted \
     && head -c 16000000 /dev/zero > /tmp/z_filler

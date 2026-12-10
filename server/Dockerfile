@@ -13,7 +13,7 @@
 # The image starts itself: CMD runs scripts/start.sh (migrations, then the server), so a platform
 # needs no start command.
 
-ARG NODE_IMAGE=node:22.21.1-bookworm-slim
+ARG NODE_IMAGE=node:22.24.0-bookworm-slim
 
 # Installs the server's dependencies and compiles the shared packages and the server.
 FROM ${NODE_IMAGE} AS builder
