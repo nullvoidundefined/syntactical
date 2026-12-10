@@ -18,10 +18,10 @@ Last updated: 2026-10-27 (static web export and Cloudflare Pages; before that, r
 
 ## Languages and runtimes
 
-| Piece      | Version  | Role                                                                                                                                   | Configured in                                                                                          |
-| ---------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| TypeScript | `~6.0.3` | Every workspace; `npx tsc --noEmit` at the root, `npm run typecheck -w <workspace>`, and `npm run typecheck:e2e` run in CI.            | `tsconfig.json` (extends `expo/tsconfig.base`), one `tsconfig.json` per workspace, `e2e/tsconfig.json` |
-| Node.js    | 22       | Build scripts, tests, the server, the pipeline. Every workflow pins `node-version: 22`; the API image is `node:22.21.1-bookworm-slim`. | `.github/workflows/*.yml`, `server/Dockerfile`                                                         |
+| Piece      | Version  | Role                                                                                                                                                                                                      | Configured in                                                                                                |
+| ---------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| TypeScript | `~6.0.3` | Every workspace; `npx tsc --noEmit` at the root, `npm run typecheck -w <workspace>`, and `npm run typecheck:e2e` run in CI.                                                                               | `tsconfig.json` (extends `expo/tsconfig.base`), one `tsconfig.json` per workspace, `e2e/tsconfig.json`       |
+| Node.js    | 22       | Build scripts, tests, the server, the pipeline. Every workflow pins `node-version: 22`; the API image is `node:22.24.0-bookworm-slim`. `.nvmrc` and `engines.node` (`>=22.24.0 <23`) set the local floor. | `.github/workflows/*.yml`, `server/Dockerfile`, `.nvmrc`, `package.json` and `server/package.json` `engines` |
 
 ## App (root `package.json`)
 

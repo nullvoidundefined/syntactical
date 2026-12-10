@@ -66,5 +66,8 @@
     "packages/*",
     "pipeline",
     "server"
-  ]
+  ],
+  "engines": {
+    "node": ">=22.24.0 <23"
+  }
 }
